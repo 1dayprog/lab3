@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include "queue.h"
 #include "input.h"
+#include "fileio.h"
+#include "sort.h"
 
 int main(void) {
     Queue q;
@@ -14,10 +16,14 @@ int main(void) {
     }
     if (res == -1) return 0;
 
-    int x;
-    while (queue_pop(&q, &x)) {
-        printf("%d ", x);
-    }
-    printf("\n");
+    printf("Исходный ряд: ");
+    write_queue(stdout, &q);
+
+    selection_sort(&q);
+
+    printf("Отсортированный: ");
+    write_queue(stdout, &q);
+
+    queue_free(&q);
     return 0;
 }
