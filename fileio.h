@@ -5,4 +5,6 @@
 
 void write_queue(FILE *f,Queue *q);
 
+int print_file(const char *name);
+
 #endif
