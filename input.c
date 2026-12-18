@@ -40,3 +40,10 @@ int read_numbers(Queue *q) {
     }
     return 1;
 }
+
+int ask_repeat() {
+    char ans[8];
+    printf("Повторить? (y/n): ");
+    if (fgets(ans, sizeof(ans), stdin) == NULL) return 0;
+    return ans[0] == 'y';
+}

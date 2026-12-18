@@ -5,5 +5,6 @@
 
 int read_numbers(Queue *q);
 
+int ask_repeat();
 
 #endif
