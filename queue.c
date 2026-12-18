@@ -36,8 +36,6 @@ int queue_pop(Queue *q, int *value) {
 }
 
 void queue_free(Queue *q) {
-    while(1){
-        int x;
-        queue_pop(q, &x);
-    }
+    int x;
+    while (queue_pop(q, &x));
 }
