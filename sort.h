@@ -4,4 +4,6 @@
 
 void selection_sort(Queue *q);
 
+int quick_sort(Queue *q);
+
 #endif
