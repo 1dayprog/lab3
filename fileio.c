@@ -1,19 +1,25 @@
 #include <stdio.h>
 #include "fileio.h"
 
-
-void write_queue(FILE *f, Queue *q) {
-    Node *cur = q->head;
-    while (cur != NULL) {
-        fprintf(f, "%d ", cur->value);
-        cur = cur->next;
+void write_queue(FILE *f, Queue *q)
+{
+    Queue tmp;
+    queue_init(&tmp);
+    int x;
+    while (queue_pop(q, &x))
+    {
+        fprintf(f, "%d ", x);
+        queue_push(&tmp, x);
     }
     fprintf(f, "\n");
+    *q = tmp;
 }
 
-int print_file(const char *name) {
+int print_file(const char *name)
+{
     FILE *f = fopen(name, "r");
-    if (f == NULL) {
+    if (f == NULL)
+    {
         printf("Не удалось открыть файл %s\n", name);
         return 0;
     }
